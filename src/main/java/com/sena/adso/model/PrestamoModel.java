@@ -1,53 +1,45 @@
 package com.sena.adso.model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 @Table(name="prestamo")
 public class PrestamoModel {
-    
+ 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     private Integer id;
-    
+
     @ManyToOne
-    @JoinColumn(name="id_empleado",nullable = false)
-    private EmpleadoModel empleado;
-    
-     @ManyToOne
-    @JoinColumn(name="id_tipo",nullable = false)
-    private TipoPrestamoModel tipoPrestamo;
-     
-     private Double monto;
-     private Integer plazo_meses;
-     private Double tasa;
-     private Double cuota_mensual;
-     private Boolean descuento_nomina;
-     private String estado;
-     private LocalDate fechaSolicitud;
+    @JoinColumn(name = "id_tipo")
+    private TipoPrestamoModel tipo;
 
-    public PrestamoModel() {
-    }
+    private BigDecimal monto;
+    private Integer plazoMeses;
+    private BigDecimal tasa;
+    private BigDecimal cuotaMensual;
+    private Boolean descuentaNomina;
+    private String estado;
 
-    public PrestamoModel(Integer id, EmpleadoModel empleado, TipoPrestamoModel tipoPrestamo, Double monto, Integer plazo_meses, Double tasa, Double cuota_mensual, Boolean descuento_nomina, String estado, LocalDate fechaSolicitud) {
-        this.id = id;
-        this.empleado = empleado;
-        this.tipoPrestamo = tipoPrestamo;
-        this.monto = monto;
-        this.plazo_meses = plazo_meses;
-        this.tasa = tasa;
-        this.cuota_mensual = cuota_mensual;
-        this.descuento_nomina = descuento_nomina;
-        this.estado = estado;
-        this.fechaSolicitud = fechaSolicitud;
-    }
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+    private LocalDate fechaSolicitud;
+
+    @OneToMany(mappedBy = "prestamo", cascade = CascadeType.ALL)
+    private List<PlanPagoModel> planPagos;
 
     public Integer getId() {
         return id;
@@ -57,60 +49,52 @@ public class PrestamoModel {
         this.id = id;
     }
 
-    public EmpleadoModel getEmpleado() {
-        return empleado;
+    public TipoPrestamoModel getTipo() {
+        return tipo;
     }
 
-    public void setEmpleado(EmpleadoModel empleado) {
-        this.empleado = empleado;
+    public void setTipo(TipoPrestamoModel tipo) {
+        this.tipo = tipo;
     }
 
-    public TipoPrestamoModel getTipoPrestamo() {
-        return tipoPrestamo;
-    }
-
-    public void setTipoPrestamo(TipoPrestamoModel tipoPrestamo) {
-        this.tipoPrestamo = tipoPrestamo;
-    }
-
-    public Double getMonto() {
+    public BigDecimal getMonto() {
         return monto;
     }
 
-    public void setMonto(Double monto) {
+    public void setMonto(BigDecimal monto) {
         this.monto = monto;
     }
 
-    public Integer getPlazo_meses() {
-        return plazo_meses;
+    public Integer getPlazoMeses() {
+        return plazoMeses;
     }
 
-    public void setPlazo_meses(Integer plazo_meses) {
-        this.plazo_meses = plazo_meses;
+    public void setPlazoMeses(Integer plazoMeses) {
+        this.plazoMeses = plazoMeses;
     }
 
-    public Double getTasa() {
+    public BigDecimal getTasa() {
         return tasa;
     }
 
-    public void setTasa(Double tasa) {
+    public void setTasa(BigDecimal tasa) {
         this.tasa = tasa;
     }
 
-    public Double getCuota_mensual() {
-        return cuota_mensual;
+    public BigDecimal getCuotaMensual() {
+        return cuotaMensual;
     }
 
-    public void setCuota_mensual(Double cuota_mensual) {
-        this.cuota_mensual = cuota_mensual;
+    public void setCuotaMensual(BigDecimal cuotaMensual) {
+        this.cuotaMensual = cuotaMensual;
     }
 
-    public Boolean getDescuento_nomina() {
-        return descuento_nomina;
+    public Boolean getDescuentaNomina() {
+        return descuentaNomina;
     }
 
-    public void setDescuento_nomina(Boolean descuento_nomina) {
-        this.descuento_nomina = descuento_nomina;
+    public void setDescuentaNomina(Boolean descuentaNomina) {
+        this.descuentaNomina = descuentaNomina;
     }
 
     public String getEstado() {
@@ -129,9 +113,11 @@ public class PrestamoModel {
         this.fechaSolicitud = fechaSolicitud;
     }
 
-    @Override
-    public String toString() {
-        return "PrestamoModel{" + "id=" + id + ", empleado=" + empleado + ", tipoPrestamo=" + tipoPrestamo + ", monto=" + monto + ", plazo_meses=" + plazo_meses + ", tasa=" + tasa + ", cuota_mensual=" + cuota_mensual + ", descuento_nomina=" + descuento_nomina + ", estado=" + estado + ", fechaSolicitud=" + fechaSolicitud + '}';
+    public List<PlanPagoModel> getPlanPagos() {
+        return planPagos;
     }
-    
+
+    public void setPlanPagos(List<PlanPagoModel> planPagos) {
+        this.planPagos = planPagos;
+    }
 }

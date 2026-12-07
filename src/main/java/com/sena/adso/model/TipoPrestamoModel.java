@@ -7,39 +7,38 @@ package com.sena.adso.model;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "tipo_prestamo")
 public class TipoPrestamoModel {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name="id_tipo")
-    private Integer id;
-    
+    @GeneratedValue
+    @Column(name = "id_tipo")
+    private Integer idTipo;
+
     private String nombre;
-    private Double montoMax;
-    private Double tasa;
+
+    @Column(name = "monto_max")
+    private BigDecimal montoMax;
+
+    @Column(name = "plazo_max")
+    private Integer plazoMax;
+
+    private BigDecimal tasa; 
 
     public TipoPrestamoModel() {
     }
 
-    public TipoPrestamoModel(Integer id, String nombre, Double montoMax, Double tasa) {
-        this.id = id;
-        this.nombre = nombre;
-        this.montoMax = montoMax;
-        this.tasa = tasa;
+    public Integer getIdTipo() {
+        return idTipo;
     }
 
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
+    public void setIdTipo(Integer idTipo) {
+        this.idTipo = idTipo;
     }
 
     public String getNombre() {
@@ -50,25 +49,28 @@ public class TipoPrestamoModel {
         this.nombre = nombre;
     }
 
-    public Double getMontoMax() {
+    public BigDecimal getMontoMax() {
         return montoMax;
     }
 
-    public void setMontoMax(Double montoMax) {
+    public void setMontoMax(BigDecimal montoMax) {
         this.montoMax = montoMax;
     }
 
-    public Double getTasa() {
+    public Integer getPlazoMax() {
+        return plazoMax;
+    }
+
+    public void setPlazoMax(Integer plazoMax) {
+        this.plazoMax = plazoMax;
+    }
+
+    public BigDecimal getTasa() {
         return tasa;
     }
 
-    public void setTasa(Double tasa) {
+    public void setTasa(BigDecimal tasa) {
         this.tasa = tasa;
-    }
-
-    @Override
-    public String toString() {
-        return "TipoPrestamoModel{" + "id=" + id + ", nombre=" + nombre + ", montoMax=" + montoMax + ", tasa=" + tasa + '}';
     }
     
 }
